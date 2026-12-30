@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Gembas dos Mais Altos Padrões</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#232f3e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gembas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="icon" href="icone-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+#md{max-width:536px;margin:14px auto 0;padding:11px 14px;border-radius:8px;background:light-dark(#fff4e0,#2b2212);border:1px solid light-dark(#ffd999,#5a4214);font-size:14px;width:calc(100vw - 24px)}
+#fm,#dm{position:fixed;left:50%;transform:translateX(-50%);width:min(530px,calc(100vw - 24px));z-index:6;box-shadow:0 4px 16px #0005}#fm,#dm{top:74px;pointer-events:none}
+:root{color-scheme:light dark;--squid:#232f3e;--or:#ff9900;--bg:light-dark(#f2f3f3,#0d1117);--card:light-dark(#fff,#161b22);--ink:light-dark(#16191f,#e6edf3);--soft:light-dark(#545b64,#9aa4af);--line:light-dark(#d5dbdb,#30363d);--field:light-dark(#fff,#0d1117);--sel:light-dark(#f4f5f5,#20262e);--red:light-dark(#b3261e,#ff9088);--sh:0 2px 8px light-dark(#00000014,#0000004d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Amazon Ember",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}h2{font-size:20px;line-height:1.25}h3{font-size:16px}[hidden]{display:none!important}
+header{background:var(--squid);color:#fff;position:sticky;top:0;z-index:4;padding:8px max(16px,calc(50vw - 264px));display:flex;align-items:center;justify-content:space-between}h1{font-size:16px;line-height:1.2}h1 span{color:var(--or);margin-right:8px}
+#tema{background:none;border:0;padding:0;gap:7px;font-size:15px;color:#fff}#tema i{width:42px;height:22px;border-radius:11px;background:#d5dbdb;position:relative;transition:background .2s}#tema i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}#tema[aria-checked=true] i{background:var(--or)}#tema[aria-checked=true] i::after{transform:translateX(20px);background:var(--squid)}
+main,#app{max-width:560px;margin-inline:auto;padding:16px 12px 0}
+button,.btn{font:inherit;font-size:15px;font-weight:600;min-height:46px;padding:10px 14px;border:1.5px solid var(--line);border-radius:6px;background:transparent;color:var(--soft);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,transform .1s}
+button:hover{background-color:var(--sel)}button:active,.btn:active{transform:scale(.97)}button:disabled{opacity:.5}.main,.main:hover{background:var(--or);border-color:var(--or);color:var(--squid);font-size:16px;font-weight:700;box-shadow:0 1px 3px #ff99004d}.main:hover{background:#ec7211}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+label,legend{display:block;font-size:13px;font-weight:700;color:var(--soft)}
+input,select,textarea{font:inherit;font-weight:400;font-size:16px;width:100%;min-height:48px;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);transition:border-color .2s,box-shadow .2s}label>input,label>select,label>textarea{margin-top:5px}textarea{min-height:76px;resize:vertical;display:block}
+select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808890' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:18px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--or);box-shadow:0 0 0 3px #ff990040}
+.soft{color:var(--soft);font-size:14px}.red{color:var(--red);font-weight:700}.msg{padding:12px 14px;border-radius:8px;background:light-dark(#fff4e0,#2b2212);border:1px solid light-dark(#ffd999,#5a4214);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>button,.row>.btn{flex:1 1 140px}.bad{border-color:var(--red)!important}#fm{border-color:var(--red)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two:has(#f-email){grid-template-columns:minmax(0,1fr)}
+#home,#new,#list{display:none;gap:14px}#home,#app{padding-bottom:calc(104px + env(safe-area-inset-bottom))}body[data-v=home] #home,body[data-v=new] #new,body[data-v=list] #list{display:grid;align-content:start}body[data-v=home] #app{display:none}
+#new{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 16px;box-shadow:var(--sh)}.hd{border-bottom:1px solid var(--line);margin:0 -16px 2px;padding:0 16px 16px}
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}#tiles button{display:grid;justify-items:start;justify-content:start;text-align:left;gap:0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh);font-weight:500}#tiles b{font-size:34px;line-height:1.15;color:var(--ink)}#tiles button:first-child{background:var(--squid);border-color:var(--squid);color:#fff}#tiles button:first-child b{color:var(--or)}#tiles .hot b{color:var(--red)}
+#nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;padding:5px max(16px,calc(50vw - 270px)) calc(6px + env(safe-area-inset-bottom))}#nav button{background:none;border:0;flex-direction:column;gap:1px;font-size:13px;padding:4px}#nav [aria-pressed=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--or);border-radius:0}#nav [data-v=new]{background:var(--or);color:var(--squid);width:62px;height:62px;border-radius:50%;margin:-26px auto 0;box-shadow:0 0 0 5px var(--card)}
+.drop{position:relative;min-height:150px;border:2px dashed var(--line);border-radius:8px;background:var(--field);color:var(--soft);display:grid;place-items:center;text-align:center;overflow:hidden}.drop:hover,.drop:focus-within{border-color:var(--or)}.drop input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}.drop img{width:100%;max-height:300px;object-fit:contain;display:block}.drop svg{width:42px;display:block;margin:0 auto 6px;color:var(--or)}
+fieldset{border:0;padding:0;margin:0}legend{padding:0 0 5px}.lv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lv label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;font-size:15px;font-weight:600;border:1.5px solid var(--line);border-radius:6px}.lv input{position:absolute;inset:0;height:100%;min-height:0;opacity:0;margin:0;cursor:pointer}.lv label::before{content:"";width:11px;height:11px;border-radius:50%}.lv label:has(:checked){color:var(--ink);border-color:var(--or);background:var(--sel);box-shadow:0 0 0 3px #ff990040}
+.lv label:nth-child(1)::before,.n0 i{background:#10b981}.lv label:nth-child(2)::before,.n1 i{background:#f5c518}.lv label:nth-child(3)::before,.n2 i{background:#ec7211}.lv label:nth-child(4)::before,.n3 i{background:#d63a3a}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;font-weight:500}.chk input{width:22px;min-height:22px;margin:0;accent-color:var(--or)}#save{flex:1 1 100%;min-height:50px}
+#tabs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;margin-inline:-12px;padding:3px 12px;scrollbar-width:none}#tabs button{flex:none;background:var(--card)}#tabs [aria-pressed=true]{background:var(--squid);border-color:var(--squid);color:#fff}#tabs [aria-pressed=true] b{color:var(--or)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#rows,#urg{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;width:100%;text-align:left;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh);font-weight:400;align-items:center;justify-content:stretch}.it:hover{border-color:var(--or)}.th{width:76px;height:84px;object-fit:cover;border-radius:6px;background:var(--sel);display:grid;place-items:center;font-size:13px}.it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:16px;line-height:1.25;color:var(--ink)}
+.mt{display:flex;flex-wrap:wrap;gap:1px 12px;font-size:14px;margin-top:4px}.me{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}.me i{display:none}.me i:first-child{display:block;width:10px;height:10px;border-radius:50%}
+.ft{text-align:center;font-size:13px;color:var(--soft);padding-top:8px}
+dialog{width:min(560px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;border:0;padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}#d{padding:0 14px 96px;display:grid;gap:14px}
+.top{position:sticky;top:0;z-index:2;background:var(--squid);color:#fff;margin-inline:-14px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.top h2{font-size:17px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.top button{color:#fff;border-color:#5b6775}.top button:hover{background:#37475a}
+#d-foto{width:100%;max-height:44dvh;object-fit:contain;border-radius:8px;background:var(--card);border:1px solid var(--line);display:block}#send{display:grid;gap:6px}#m-open{min-height:52px;overflow-wrap:anywhere}
+dl,.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;box-shadow:var(--sh);display:grid;gap:12px;margin:0}dl{grid-template-columns:1fr 1fr}dt{font-size:13px;font-weight:700;color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.box pre{font:inherit;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:200px;overflow:auto}.an{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}.an img{display:block;max-width:100%;max-height:220px;border-radius:6px;margin-top:8px}#d-del{color:var(--red)}
+h3{font-size:15px}#new h3{padding-top:14px;margin-top:4px;border-top:1px solid var(--line)}header{box-shadow:0 1px 6px #0003}#tema svg{color:#c9d1da}
+#new,.it,#tiles button,dl,.box,.an,.pn,#d-foto{border-radius:12px}button,.btn,input,select,textarea,.drop,.lv label{border-radius:8px}#nav [data-v=new],#tema{border-radius:50px}
+#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#tiles button{padding:12px 14px;font-size:14px}#tiles b{font-size:28px}
+#tiles .hero{grid-column:1/-1;justify-content:stretch;justify-items:stretch;padding:18px;font-size:16px;background:linear-gradient(140deg,#2c3b4e,#1b2531)}#tiles .hero b{font-size:52px;line-height:1;color:#fff!important}
+.stk{display:flex;gap:3px;height:10px;margin:16px 0 10px;background:#ffffff1f;border-radius:5px;overflow:hidden}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:#d3dae2}.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:9px;height:9px;border-radius:50%}.v0{background:#10b981}.v1{background:#f5c518}.v2{background:#ec7211}.v3{background:#e5484d}
+.pn{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);padding:16px 16px 8px}.pn h2,#home>h2{font-size:17px}#areas button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;width:100%;border:0;padding:9px 0;text-align:left;justify-content:stretch;font-weight:500;color:var(--ink)}#areas i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--sel);overflow:hidden}#areas u{display:block;height:100%;background:var(--or);border-radius:3px}
+.me{border-radius:6px;padding:1px 8px;font-size:13px}.n0{background:light-dark(#dcf5ea,#123a2c)}.n1{background:light-dark(#fdf3c7,#3d3410)}.n2{background:light-dark(#fde5d2,#43260f)}.n3{background:light-dark(#fde0e0,#451a1d)}.it .mt{align-items:center;margin-top:5px}
+#st{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#st li{position:relative;text-align:center;font-size:13px;color:var(--soft);padding-top:26px}#st b,#st span{display:block;line-height:1.35}#st li::before{content:"";position:absolute;z-index:1;top:3px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}#st li+li::after{content:"";position:absolute;top:10px;right:calc(50% + 8px);width:calc(100% - 16px);height:2px;background:var(--line)}#st .on::before{background:var(--or);border-color:var(--or)}#st .on+.on::after{background:var(--or)}#st .on b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-v="home">
+<header><h1><span aria-hidden="true">▸</span>Gembas dos Mais Altos Padrões</h1><button type="button" id="tema" role="switch" aria-label="Modo escuro"><svg viewBox="0 0 24 24" width="18" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><i></i><svg viewBox="0 0 24 24" width="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header>
+<nav id="nav" aria-label="Telas"><button type="button" data-v="home" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Início</button><button type="button" data-v="new" aria-pressed="false" aria-label="Registrar ocorrência"><svg viewBox="0 0 24 24" width="30" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button><button type="button" data-v="list" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Ocorrências</button></nav>
+<p id="md" role="status" hidden></p>
+<main id="home"><div id="tiles"></div><section class="pn" id="az" hidden><h2>Em aberto por área</h2><div id="areas"></div></section><h2>Mais urgentes</h2><div id="urg"></div><p id="hm" class="msg">Carregando ocorrências…</p><p class="ft">XCV9 · Qualidade operacional</p></main>
+<div id="app">
+<form id="new" novalidate>
+<div class="hd"><h2 id="ft">Nova ocorrência</h2><p class="soft">Registre sempre que encontrar um desvio na área.</p></div>
+<div class="drop"><div id="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg><b>Tirar ou escolher foto</b></div><img id="pv" alt="Foto escolhida" hidden><input id="f-foto" type="file" accept="image/*" aria-label="Foto da ocorrência"></div>
+<h3>O desvio</h3>
+<label>O que aconteceu<textarea id="f-texto" required placeholder="Ex.: avaria no garfo da empilhadeira"></textarea></label>
+<fieldset><legend>Nível de perigo</legend><div class="lv" id="lv"></div></fieldset>
+<h3>Onde foi</h3>
+<div class="two"><label>Área<select id="f-zona"></select></label><label>Categoria<select id="f-cat"></select></label></div>
+<label>Local exato<input id="f-local" placeholder="Ex.: doca 12, corredor B"></label>
+<h3>Quem corrige e até quando</h3>
+<div class="two"><label>Responsável<input id="f-resp" list="people" required autocomplete="off"></label><label>Email do responsável<input id="f-email" type="email" multiple required autocomplete="off"></label></div><datalist id="people"></datalist>
+<div class="two"><label>Prazo para corrigir<input id="f-prazo" type="date" required></label><label>Registrado por<input id="f-por" required></label></div>
+<label class="chk"><input id="f-rein" type="checkbox">Já aconteceu antes (reincidente)</label>
+<p id="fm" class="msg" role="status" hidden></p>
+<div class="row"><button class="main" id="save">Salvar e preparar aviso</button><button type="button" id="nofoto" hidden>Salvar sem foto</button><button type="button" id="cancel" hidden>Cancelar edição</button></div>
+</form>
+<section id="list">
+<div class="row" id="tabs"></div>
+<div class="bar"><input id="q" type="search" placeholder="Buscar por texto, área ou responsável" aria-label="Buscar"><button id="csv" type="button" aria-label="Exportar para Excel em CSV"><svg viewBox="0 0 24 24" width="18" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>CSV</button></div>
+<p id="lm" class="msg" role="status">Carregando ocorrências…</p>
+<div id="rows"></div>
+</section></div>
+<dialog id="dlg" aria-labelledby="d-t"><div id="d">
+<div class="top"><h2 id="d-t"></h2><button id="d-x" type="button">Fechar</button></div>
+<ol id="st"></ol><p id="ok" class="msg" role="status" hidden></p><div id="send"><button type="button" class="main" id="m-share" hidden>Enviar com a foto anexada</button><a class="btn main" id="m-open" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span id="m-lb"></span></a><p class="soft"><span id="m-hp"></span></p></div>
+<img id="d-foto" alt="Foto da ocorrência"><dl id="d-dl"></dl>
+<section class="box"><h3>Aviso por email</h3><p id="m-st" class="soft"></p><pre id="m-tx"></pre>
+<div class="row"><a class="btn" id="m-app" target="_blank" rel="noopener">Abrir no programa de email</a><button type="button" id="m-img">Copiar foto</button><button type="button" id="m-dl">Baixar foto</button><button type="button" id="m-copy">Copiar texto</button></div>
+<p class="soft">Se o Outlook não abrir, copie o texto e a foto por aqui e cole em uma nova mensagem.</p>
+<div><button type="button" id="m-ok">Já enviei o aviso</button></div></section>
+<section><h3>Respostas</h3><div id="d-an"></div></section>
+<form id="r" class="box" novalidate><h3>Responder</h3>
+<label>Seu nome<input id="r-nome" required></label><label>Ação tomada ou prevista<textarea id="r-texto" required></textarea></label>
+<label>Foto da correção (opcional)<input id="r-foto" type="file" accept="image/*"></label>
+<div class="row"><button name="s" value="Em andamento">Salvar como em andamento</button><button class="main" name="s" value="Concluído">Marcar como concluído</button></div></form>
+<p id="dm" class="msg" role="status" hidden></p>
+<div class="row"><button type="button" id="d-re" hidden>Reabrir ocorrência</button><button type="button" id="d-ed">Editar</button><button type="button" id="d-del">Excluir</button></div>
+</div></dialog>
+<script>
+{
+const URL_PAGE='';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NV=['Baixo','Médio','Alto','Crítico'],DAYS=[14,7,3,1];
+const ZN=['Zona 1 - Inbound','Zona 2 - Stow','Zona 3 - Pick/Pack','Zona 4 - Outbound','Zona 5 - Suporte','Área de PIT'];
+const CT=['Segurança','5S','Equipamento','Compliance','Infraestrutura','Qualidade/Processo'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const br=s=>String(s||'').slice(0,10).split('-').reverse().join('/'),dt=s=>s?new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
+const code=o=>'GB-'+o.id.replace(/[^a-z0-9]/gi,'').slice(-5).toUpperCase();
+const late=o=>o.status!=='Concluído'&&o.prazo<iso(new Date());
+const src=id=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(id)?id:'/_blob/'+encodeURIComponent(id);
+const LM=new Map();
+const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let modo='',db,assets,dl,items=[],tab='ab',cur=null,edit=null,photo=null,prazoTouched=false,delArm=false;
+$('f-zona').innerHTML=ZN.map(z=>`<option>${z}</option>`).join('');$('f-cat').innerHTML=CT.map(z=>`<option>${z}</option>`).join('');
+$('lv').innerHTML=NV.map((n,i)=>`<label>${n}<input type="radio" name="nv" id="nv${i}" value="${i}"${i==1?' checked':''}></label>`).join('');
+document.body.dataset.v='home';let dmT;const say=(id,t)=>{$(id).textContent=t;$(id).hidden=!t;if(id==='dm'){clearTimeout(dmT);dmT=setTimeout(()=>$('dm').hidden=true,9000)}};
+const lvl=()=>+document.querySelector('[name=nv]:checked').value;
+const setPrazo=()=>{if(!prazoTouched)$('f-prazo').value=plus(DAYS[lvl()])};
+const reset=()=>{const p=$('f-por').value;$('new').reset();$('f-por').value=p||store.get('nome');photo=null;edit=null;prazoTouched=false;setPrazo();$('pv').hidden=true;$('ph').hidden=false;$('ft').textContent='Nova ocorrência';$('save').textContent='Salvar e preparar aviso';$('cancel').hidden=true;$('nofoto').hidden=true;document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'))};
+reset();
+$('lv').onchange=setPrazo;$('f-prazo').oninput=()=>prazoTouched=true;$('cancel').onclick=()=>{reset();say('fm','')};
+$('f-resp').oninput=()=>{const o=items.find(x=>x.resp===$('f-resp').value);if(o&&!$('f-email').value)$('f-email').value=o.email};
+async function shrink(file){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
+$('f-foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{photo=await shrink(f);$('pv').src=URL.createObjectURL(photo);$('pv').hidden=false;$('ph').hidden=true;say('fm','')}catch{photo=null;say('fm','Não consegui ler essa foto. Use JPG ou PNG.')}};
+const up=async b=>{if(!assets)throw Error('Você não tem permissão para enviar fotos nesta página. Peça acesso de Colaborador.');return(await assets.upload(b)).id};
+const wait=(p,ms,m)=>{let t;return Promise.race([p,new Promise((_,j)=>t=setTimeout(()=>j(Error(m)),ms))]).finally(()=>clearTimeout(t))};
+const miss=L=>{let f=null;const N=[];for(const[id,n,bad]of L){const e=$(id),b=bad?bad(e.value.trim()):!e.value.trim();e.classList.toggle('bad',b);if(b){N.push(n);f??=e}}if(f)f.focus();return N};
+const mailBad=v=>{const L=v.split(/[,;]\s*/).filter(Boolean);return!L.length||L.some(x=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x))};
+const why=e=>e?.code==='invalid_argument'?'Você só tem acesso de leitura. Peça acesso de Colaborador.':e?.code==='quota_exceeded'?'O espaço da página está cheio. Exclua ocorrências antigas.':(e?.code?`Não foi possível salvar (código: ${e.code}). ${e.message||''}`:e?.message||'Não foi possível salvar.');
+let semFoto=false;$('new').addEventListener('input',()=>say('fm',''));$('nofoto').onclick=()=>{semFoto=true;$('new').requestSubmit()};
+$('new').onsubmit=async e=>{e.preventDefault();const sf=semFoto;semFoto=false;
+ const N=miss([['f-texto','o que aconteceu'],['f-resp','responsável'],['f-email','email válido do responsável',mailBad],['f-prazo','prazo'],['f-por','registrado por']]);
+ if(!photo&&!edit&&!sf){N.unshift('foto');$('nofoto').hidden=false}
+ if(N.length)return say('fm','Falta preencher: '+N.join(', ')+'.');
+ if(!db)return say('fm','A página ainda está conectando. Aguarde alguns segundos e tente de novo.');
+ $('save').disabled=true;say('fm','Salvando…');
+ try{const o={texto:$('f-texto').value.trim(),nivel:lvl(),zona:$('f-zona').value,cat:$('f-cat').value,local:$('f-local').value.trim(),resp:$('f-resp').value.trim(),email:$('f-email').value.trim(),prazo:$('f-prazo').value,por:$('f-por').value.trim(),rein:$('f-rein').checked};
+  if(photo&&!sf)try{o.foto=await wait(up(photo),45000,'O envio da foto demorou demais.')}catch(x){$('nofoto').hidden=false;throw Error('A foto não foi enviada: '+why(x)+' Tente de novo ou use Salvar sem foto.')}store.set('nome',o.por);let id=edit;const was=edit;
+  if(edit)await wait((LM.has(edit)?local:db).doc('ocorrencias/'+edit).update(o),20000,'Os dados demoraram demais para salvar. Confira a internet.');
+  else{const ref=db.collection('ocorrencias').doc();id=ref.id;const n={...o,criado:new Date().toISOString(),status:'Aberto',avisado:'',concluido:'',respostas:[]};await wait(ref.set(n),20000,'Os dados demoraram demais para salvar. Confira a internet e veja se ela já aparece na lista antes de tentar de novo.');if(!items.some(x=>x.id===id))items.unshift({...n,id})}
+  reset();say('fm','');const novo=!was;view('list');open(id);if(novo)say('ok','Ocorrência registrada. Agora avise o responsável.')}
+ catch(x){say('fm',why(x))}finally{$('save').disabled=false}};
+const TB={ab:['Em aberto',o=>o.status!=='Concluído'],ve:['Vencidas',late],av:['Sem aviso',o=>!o.avisado&&o.status!=='Concluído'],co:['Concluídas',o=>o.status==='Concluído'],to:['Todas',()=>true]};
+const meter=n=>`<span class="me n${n}">${NV.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}<span>${NV[n]||''}</span></span>`;
+function draw(){
+ $('tabs').innerHTML=Object.entries(TB).map(([k,[n,f]])=>`<button type="button" data-k="${k}" aria-pressed="${k===tab}">${n} <b>${items.filter(f).length}</b></button>`).join('');
+ const q=$('q').value.toLowerCase(),L=items.filter(TB[tab][1]).filter(o=>!q||[o.texto,o.zona,o.local,o.resp,o.cat,code(o)].join(' ').toLowerCase().includes(q)).sort((a,b)=>tab==='co'?(b.concluido>a.concluido?1:-1):a.prazo<b.prazo?-1:a.prazo>b.prazo?1:b.nivel-a.nivel);
+ const card=o=>`<button type="button" class="it" data-id="${esc(o.id)}">${o.foto?`<img class="th" src="${src(o.foto)}" alt="" loading="lazy">`:'<span class="th">Sem foto</span>'}<span><b>${esc(o.texto)}</b><span class="mt">${meter(o.nivel)}<span>${esc(o.zona)}${o.local?', '+esc(o.local):''}</span></span><span class="mt"><span>${esc(o.resp)}</span><span class="${late(o)?'red':''}">${o.status==='Concluído'?'Concluído em '+br(iso(new Date(o.concluido))):(late(o)?'Vencida em ':'Prazo ')+br(o.prazo)}</span>${o.status==='Em andamento'?'<span>Em andamento</span>':''}${o.avisado||o.status==='Concluído'?'':'<span>Aviso não enviado</span>'}${o.rein?'<span>Reincidente</span>':''}</span></span></button>`;
+ $('rows').innerHTML=L.map(card).join('');
+ const A=items.filter(TB.ab[1]),num=n=>ready||items.length?n:'–';
+ $('tiles').innerHTML=`<button type="button" data-k="ab" class="hero"><b>${num(A.length)}</b><span>${A.length===1?'ocorrência em aberto':'ocorrências em aberto'}</span><span class="stk">${NV.map((_,i)=>{const n=A.filter(o=>o.nivel===i).length;return n?`<i class="v${i}" style="flex:${n}"></i>`:''}).join('')}</span><span class="lg">${NV.map((x,i)=>`<span><i class="v${i}"></i>${x} ${A.filter(o=>o.nivel===i).length}</span>`).reverse().join('')}</span></button>`+['ve','av','co'].map(k=>{const n=items.filter(TB[k][1]).length;return`<button type="button" data-k="${k}" class="${k==='ve'&&n?'hot':''}"><b>${num(n)}</b>${TB[k][0]}</button>`}).join('');
+ const Z=ZN.map(z=>[z,A.filter(o=>o.zona===z).length]).filter(z=>z[1]).sort((a,b)=>b[1]-a[1]);$('az').hidden=!Z.length;
+ $('areas').innerHTML=Z.map(([z,n])=>`<button type="button" data-z="${esc(z)}"><span>${esc(z)}</span><b>${n}</b><i><u style="width:${n/Z[0][1]*100}%"></u></i></button>`).join('');
+ const U=items.filter(TB.ab[1]).sort((a,b)=>late(b)-late(a)||b.nivel-a.nivel||(a.prazo<b.prazo?-1:1)).slice(0,3);$('urg').innerHTML=U.map(card).join('');
+ if(ready)say('hm',U.length?'':'Nada em aberto. Toque na câmera para registrar uma ocorrência.');
+  $('people').innerHTML=[...new Set(items.map(o=>o.resp))].map(n=>`<option value="${esc(n)}">`).join('');
+ if(ready)say('lm',items.length?(L.length?'':'Nenhuma ocorrência neste filtro.'):'Nenhuma ocorrência ainda. Tire a primeira foto e salve: ela aparece aqui.');
+}
+let ready=false;
+const view=v=>{document.body.dataset.v=v;for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.v===v)};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){view(b.dataset.v);scrollTo(0,0)}};
+const dark=()=>{const t=document.body.dataset.tema||document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+const tema=t=>{if(t==='dark'||t==='light'){document.body.dataset.tema=t;document.body.style.colorScheme=t}$('tema').setAttribute('aria-checked',dark())};
+tema(store.get('tema'));$('tema').onclick=()=>{const t=dark()?'light':'dark';store.set('tema',t);tema(t)};
+new MutationObserver(()=>tema()).observe(document.documentElement,{attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>tema());
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;draw()}};$('q').oninput=draw;
+$('areas').onclick=e=>{const b=e.target.closest('button');if(b){tab='ab';$('q').value=b.dataset.z;draw();view('list');scrollTo(0,0)}};
+$('tiles').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;$('q').value='';draw();view('list');scrollTo(0,0)}};
+$('rows').onclick=$('urg').onclick=e=>{const b=e.target.closest('.it');if(b)open(b.dataset.id)};
+const mail=o=>({s:`[Gembas dos Mais Altos Padrões] ${NV[o.nivel]} - ${o.texto.replace(/\s+/g,' ').slice(0,70)} (${code(o)})`,b:`Olá, ${o.resp}.
+
+Durante a auditoria de gemba foi encontrada uma ocorrência na sua área que precisa de providência.
+
+Ocorrência: ${o.texto}
+Nível de perigo: ${NV[o.nivel]}
+Área: ${o.zona}${o.local?', '+o.local:''}
+Categoria: ${o.cat}${o.rein?'\nReincidente: sim':''}
+Prazo para corrigir: ${br(o.prazo)}
+Registrado por: ${o.por}, em ${dt(o.criado)}
+
+${modo==='local'||LM.has(o.id)?'Responda este email com a ação que será tomada e a data prevista.':`Responda com a ação que será tomada:
+${URL_PAGE}#oc-${o.id}
+
+Se o link não abrir para você, responda este email com a ação e a data prevista.`}
+
+Obrigado(a),
+${o.por}`});
+function fill(){const o=items.find(x=>x.id===cur);if(!o)return;const m=mail(o);
+ $('d-t').textContent=o.texto;$('d-foto').hidden=!o.foto;if(o.foto&&$('d-foto').getAttribute('src')!==src(o.foto))$('d-foto').src=src(o.foto);
+ {const R=o.respostas||[],fim=o.status==='Concluído',P=[['Registrada',o.criado],['Avisada',o.avisado],['Em correção',R.length?R[0].em:''],['Concluída',fim?o.concluido:'']];
+ $('st').innerHTML=P.map(([n,d])=>`<li class="${d?'on':''}"><b>${n}</b><span>${d?br(iso(new Date(d))).slice(0,5):'Pendente'}</span></li>`).join('')}
+ $('d-dl').innerHTML=[['Nível de perigo',meter(o.nivel)],['Situação',(late(o)?'<span class="red">Vencida</span>, ':'')+esc(o.status)],['Prazo',br(o.prazo)],['Área',esc(o.zona+(o.local?', '+o.local:''))],['Categoria',esc(o.cat)],['Responsável',esc(o.resp)],['Registrado por',esc(o.por)+', '+dt(o.criado)],['Código',code(o)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('m-st').textContent=(o.avisado?'Marcado como enviado em '+dt(o.avisado)+'. ':'Ainda não enviado. ')+'Para: '+o.email;$('m-tx').textContent='Assunto: '+m.s+'\n\n'+m.b;
+ const Q='subject='+encodeURIComponent(m.s)+'&body='+encodeURIComponent(m.b);$('m-open').href='https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(o.email.replace(/[,;]\s*/g,';'))+'&'+Q;
+ $('m-app').href='mailto:'+o.email.split(/[,;]\s*/).filter(Boolean).map(x=>encodeURIComponent(x.trim()).replace(/%40/g,'@')).join(',')+'?subject='+encodeURIComponent(m.s)+'&body='+encodeURIComponent(m.b.replace(/\n/g,'\r\n'));
+ $('m-share').hidden=!(tel&&o.foto);$('m-hp').textContent=tel&&o.foto?'Com a foto anexada: escolha o Outlook e cole o email do responsável em Para, porque ele já fica copiado.':'Copia a foto e abre o Outlook na internet com o email pronto. Lá, cole a foto e clique em Enviar.';$('m-open').classList.toggle('main',!(tel&&o.foto));$('m-lb').textContent=(o.avisado?'Enviar de novo para ':'Enviar para ')+o.resp;$('m-img').hidden=$('m-dl').hidden=!o.foto;if(!dl)$('m-dl').hidden=true;$('m-ok').textContent=o.avisado?'Enviei de novo':'Já enviei o aviso';
+ $('d-an').innerHTML=(o.respostas||[]).map(r=>`<div class="an"><b>${esc(r.nome)}</b> <span class="soft">${dt(r.em)}, ${esc(r.status)}</span>\n${esc(r.texto)}${r.foto?`<img src="${src(r.foto)}" alt="Foto da correção">`:''}</div>`).join('')||'<p class="soft">O responsável ainda não respondeu.</p>';
+ $('r').hidden=o.status==='Concluído';$('d-re').hidden=o.status!=='Concluído'}
+function open(id){if(!items.some(x=>x.id===id))return;cur=id;$('r').reset();$('r-nome').value=store.get('nome');say('dm','');say('ok','');delArm=false;$('d-del').textContent='Excluir';fill();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+$('d-x').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{cur=null;if(location.hash)history.replaceState(null,'',' ')};
+const act=async(f,ok)=>{const B=[...$('dlg').querySelectorAll('button')];B.forEach(b=>b.disabled=true);try{await f();say('dm',ok||'')}catch(x){say('dm',why(x))}finally{B.forEach(b=>b.disabled=false)}};
+const ref=()=>(LM.has(cur)?local:db).doc('ocorrencias/'+cur);
+$('m-ok').onclick=()=>act(()=>ref().update({avisado:new Date().toISOString()}),'Aviso marcado como enviado.');
+$('m-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('m-tx').textContent);say('dm','Texto copiado.')}catch{say('dm','Não consegui copiar. Selecione o texto e copie manualmente.')}};
+const pic=type=>new Promise((r,j)=>{const i=$('d-foto'),c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;if(!c.width)return j();c.getContext('2d').drawImage(i,0,0);c.toBlob(b=>b?r(b):j(),type,.9)});
+$('m-img').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':pic('image/png')})]);say('dm','Foto copiada. Cole no email com Ctrl+V.')}catch{say('dm','Este navegador não deixou copiar a foto. Use Baixar foto e anexe ao email.')}};
+let jpg=null;const tel=navigator.canShare?.({files:[new File(['x'],'a.jpg',{type:'image/jpeg'})]})&&matchMedia('(pointer:coarse)').matches;
+$('m-share').onclick=async()=>{const o=items.find(x=>x.id===cur),m=mail(o);if(!jpg)return say('dm','A foto ainda está carregando. Tente de novo.');navigator.clipboard?.writeText(o.email).catch(()=>{});
+ try{await navigator.share({files:[new File([jpg],code(o)+'.jpg',{type:'image/jpeg'})],title:m.s,text:m.b});say('dm','Depois de enviar, clique em Já enviei o aviso.')}catch(e){if(e.name!=='AbortError')say('dm','Não foi possível compartilhar. Use o botão do Outlook abaixo.')}};
+let png=null;$('d-foto').onload=()=>{png=jpg=null;pic('image/jpeg').then(b=>jpg=b).catch(()=>{});const i=$('d-foto').src;pic('image/png').then(b=>{if($('d-foto').src===i)png=b}).catch(()=>{})};
+$('m-open').onclick=()=>{const fim=' Depois de enviar, clique em Já enviei o aviso.',o=items.find(x=>x.id===cur);if(!o?.foto)return say('dm','Outlook aberto em outra aba.'+fim);
+ const no=()=>say('dm','Não consegui copiar a foto. Use Baixar foto e anexe ao email.'+fim);
+ if(!png)return no();try{navigator.clipboard.write([new ClipboardItem({'image/png':png})]).then(()=>say('dm','Foto copiada: cole no email.'+fim),no)}catch{no()}};
+$('m-dl').onclick=async()=>{const o=items.find(x=>x.id===cur);try{await dl.save({filename:code(o)+'.jpg',data:await pic('image/jpeg')})}catch(e){if(e?.code!=='declined')say('dm','Não foi possível baixar a foto aqui.')}};
+$('r').onsubmit=e=>{e.preventDefault();const N=miss([['r-nome','seu nome'],['r-texto','ação tomada']]);if(N.length)return say('dm','Falta preencher: '+N.join(', ')+'.');const s=e.submitter?.value||'Em andamento',nome=$('r-nome').value.trim(),texto=$('r-texto').value.trim(),f=$('r-foto').files[0];
+ act(async()=>{const a={nome,texto,status:s,em:new Date().toISOString()};if(f){let b;try{b=await shrink(f)}catch{throw Error('Não consegui ler essa foto. Use JPG ou PNG.')}a.foto=await up(b)}
+ const d=(await ref().get()).data();if(!d)throw Error('Esta ocorrência foi excluída.');await ref().update({respostas:[...(d.respostas||[]),a],status:s,concluido:s==='Concluído'?a.em:''});store.set('nome',nome);$('r').reset();$('r-nome').value=nome},s==='Concluído'?'Ocorrência concluída. Obrigado pela correção.':'Resposta salva.')};
+$('d-re').onclick=()=>act(()=>ref().update({status:'Aberto',concluido:'',rein:true}),'Ocorrência reaberta e marcada como reincidente. Edite o prazo se precisar.');
+$('d-ed').onclick=()=>{const o=items.find(x=>x.id===cur);$('dlg').close();reset();edit=o.id;prazoTouched=true;for(const[k,v]of Object.entries({texto:o.texto,zona:o.zona,cat:o.cat,local:o.local,resp:o.resp,email:o.email,prazo:o.prazo,por:o.por}))$('f-'+k).value=v;$('nv'+o.nivel).checked=true;$('f-rein').checked=o.rein;if(o.foto){$('pv').src=src(o.foto);$('pv').hidden=false;$('ph').hidden=true}$('ft').textContent='Editar '+code(o);$('save').textContent='Salvar alterações';$('cancel').hidden=false;view('new');$('new').scrollIntoView()};
+$('d-del').onclick=()=>{if(!delArm){delArm=true;$('d-del').textContent='Confirmar exclusão';return say('dm','Excluir apaga a ocorrência e as fotos, sem volta.')}
+ const o=items.find(x=>x.id===cur);act(async()=>{await ref().delete();for(const p of[o.foto,...(o.respostas||[]).map(r=>r.foto)])if(p&&assets)await assets.delete(p).catch(()=>{});$('dlg').close()})};
+$('csv').onclick=async()=>{const c=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+ const R=[['Código','Ocorrência','Nível','Área','Local','Categoria','Responsável','Email','Registrado por','Registrado em','Prazo','Situação','Vencida','Aviso enviado em','Concluído em','Reincidente','Respostas'],...items.map(o=>[code(o),o.texto,NV[o.nivel],o.zona,o.local,o.cat,o.resp,o.email,o.por,dt(o.criado),br(o.prazo),o.status,late(o)?'Sim':'Não',dt(o.avisado),dt(o.concluido),o.rein?'Sim':'Não',(o.respostas||[]).map(r=>`${r.nome} (${dt(r.em)}): ${r.texto}`).join(' | ')])];
+ try{await dl.save({filename:'gemba-xcv9-'+iso(new Date())+'.csv',data:'\ufeff'+R.map(r=>r.map(c).join(';')).join('\r\n')})}catch(e){if(e?.code!=='declined')say('lm','Não foi possível exportar aqui.')}};
+$('csv').hidden=true;
+const byHash=()=>{const m=location.hash.match(/^#oc-(.+)/);if(m)open(m[1])};addEventListener('hashchange',byHash);
+draw();
+const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+// Sem banco de dados nesta janela, guarda no navegador (IndexedDB) e envia quando conectar.
+const tx=(m,f)=>new Promise((ok,no)=>{const q=indexedDB.open('gemba-xcv9',1);q.onupgradeneeded=()=>q.result.createObjectStore('oc');q.onerror=()=>no(q.error);q.onsuccess=()=>{const d=q.result,t=d.transaction('oc',m),v=f(t.objectStore('oc'));t.oncomplete=()=>{d.close();ok(v.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}});
+const lerLocal=tx('readonly',o=>o.getAll()).then(L=>L.forEach(o=>LM.set(o.id,o))).catch(()=>{});
+const mostra=()=>{items=[...LM.values()];ready=true;draw();if(cur)fill()};
+const grava=async o=>{try{await tx('readwrite',t=>t.put(o,o.id))}catch{throw Error('Este navegador não deixou guardar os dados. Abra a página pelo claude.ai em uma janela normal, não anônima.')}LM.set(o.id,o);mostra()};
+const apaga=async id=>{await tx('readwrite',t=>t.delete(id));LM.delete(id)};
+const ldoc=id=>({id,set:v=>grava({...v,id}),update:v=>grava({...LM.get(id),...v}),get:async()=>({data:()=>LM.get(id)}),delete:async()=>{await apaga(id);mostra()}});
+const local={doc:p=>ldoc(p.split('/').pop()),collection:()=>({doc:()=>ldoc(Date.now().toString(36)+Math.random().toString(36).slice(2,8))})};
+const lassets={upload:b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok({id:f.result});f.onerror=()=>no(Error('Não consegui ler a foto.'));f.readAsDataURL(b)}),delete:async()=>{}};
+const arquivo=!window.claude?.use;let rAssets=null;
+const pAssets=use('assets').then(a=>{rAssets=a;if(modo==='live')assets=a});
+use('downloads').then(d=>{dl=d||(arquivo?{save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/csv'}));a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}}:null);$('csv').hidden=!dl;if(cur)fill()});
+const vaiLocal=async porque=>{await lerLocal;if(modo==='live')return;modo='local';db=local;assets=lassets;mostra();say('md','Os registros ficam guardados só neste aparelho. Exporte o CSV toda semana para ter uma cópia.')};
+const envia=async()=>{await lerLocal;await pAssets;if(!LM.size)return say('md','');if(!rAssets)return say('md',LM.size+' ocorrência(s) guardada(s) neste navegador ainda não foram enviadas, porque sua conta não pode enviar fotos aqui.');
+ say('md','Enviando '+LM.size+' ocorrência(s) guardada(s) neste navegador…');
+ const sobe=async f=>{if(!f?.startsWith('data:'))return f;const t=atob(f.split(',')[1]);return(await rAssets.upload(new Blob([Uint8Array.from(t,c=>c.charCodeAt(0))],{type:'image/jpeg'}))).id};
+ try{for(const o of[...LM.values()]){const{id,...v}=o;if(v.foto)v.foto=await sobe(v.foto);const R=[];for(const a of v.respostas||[])R.push(a.foto?{...a,foto:await sobe(a.foto)}:a);v.respostas=R;await db.doc('ocorrencias/'+id).set(v);await apaga(id)}say('md','')}
+ catch(e){say('md','Parte das ocorrências continua só neste navegador. '+why(e))}};
+const vivo=d=>{modo='live';db=d;assets=rAssets;say('lm','');let first=true;
+ d.collection('ocorrencias').onSnapshot(s=>{const V=s.docs.map(x=>({...x.data(),id:x.id})),T=new Set(V.map(o=>o.id));items=[...V,...[...LM.values()].filter(o=>!T.has(o.id))];if(!s.metadata.fromCache)ready=true;draw();if(cur)fill();if(first&&items.length){first=false;byHash()}},e=>{modo='';vaiLocal('conexão encerrada: '+(e?.code||'erro'))});envia()};
+if(arquivo)vaiLocal('cópia aberta fora do Claude');
+else{const t=setTimeout(()=>vaiLocal('demora na resposta'),8000);use('db').then(d=>{clearTimeout(t);if(d)vivo(d);else vaiLocal('não liberado nesta janela')})}
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
+</body></html>
